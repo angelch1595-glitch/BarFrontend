@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compilación
+bin/
+obj/
+
+# Dependencias
+node_modules/
+
+# Archivos de entorno
+.env
+.env.local
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
