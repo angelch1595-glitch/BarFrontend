@@ -1,0 +1,33 @@
+﻿@page "/carga-estudiantes"
+@if (cargando)
+{
+    <p>Cargando estudiantes ...</p>
+}
+else
+{
+    <h3>Lista de Estudiantes: </h3>
+    @foreach (var estudiante in estudiantes)
+    {
+        <p>@estudiante</p>
+    }
+}
+@code {
+    private bool cargando = true;
+    private List<string> estudiantes = new();
+    protected override async Task OnInitializedAsync()
+    {
+        Console.WriteLine("1. Cargando Estudiantes...");
+        await Task.Delay(3000);
+        estudiantes = new List<string>
+    {
+        "Ana",
+        "Felipe",
+        "Sofia",
+        "Manuel"
+    };
+
+        cargando = false;
+
+        Console.WriteLine("2. Estudiantes Cargados.");
+    }
+}

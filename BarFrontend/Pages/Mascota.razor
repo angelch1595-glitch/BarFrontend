@@ -1,6 +1,17 @@
 ﻿@page "/mascota" 
  
 <h3>Panel de la mascota</h3>
+<p>Ingresa el valor de energia: </p>
+<input type="number"
+       class="form-control"
+       placeholder="Ingresa la energía"
+       @bind="energiaInput"
+       @bind:event="oninput" />
+<button class="btn btn-primary mt-2"
+        @onclick="AgregarEnergia"
+        disabled="@(energiaInput <= 0)">
+    Agregar
+</button>
  
 <MascotaPanel Energia="@energia" AlJugar="RestarEnergia" />
  
@@ -10,8 +21,16 @@
 }
  
 @code {
-    private int energia = 5;
-
+    private int energia;
+    private int energiaInput;
+    private void AgregarEnergia()
+    {
+        if (energiaInput > 0)
+        {
+            energia += energiaInput;
+            energiaInput = 0;
+        }
+    }
     private void RestarEnergia(int cantidad)
     {
         energia--;
