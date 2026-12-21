@@ -1,0 +1,25 @@
+﻿<div class="card p-3">
+    <input type="number"
+           class="form-control"
+           placeholder="Ingresa la energía"
+           @bind="EnergiaInput"
+           @bind:event="oninput" />
+
+    <button class="btn btn-primary mt-2"
+            @onclick="AgregarEnergia"
+            disabled="@(EnergiaInput <= 0)">
+        Agregar
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public int EnergiaInput { get; set; }
+    [Parameter]
+    public EventCallback<int> EnergiaInputChanged { get; set; }
+    private async Task AgregarEnergia()
+    {
+        await EnergiaInputChanged.InvokeAsync(EnergiaInput);
+    }
+}
+
